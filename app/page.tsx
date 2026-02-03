@@ -1,13 +1,53 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import ApplicantForm from "./components/ApplicantForm";
+import ClosedRegistration from "./components/ClosedRegistration";
 import { useTheme } from "./context/ThemeContext";
-import { Sun, Moon } from "lucide-react";
+import { Sun, Moon, Loader2 } from "lucide-react";
 
 export default function RegistrationPage() {
   const { isDarkMode, toggleTheme } = useTheme();
+  const [isOpen, setIsOpen] = useState<boolean | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const checkRegistrationStatus = async () => {
+      try {
+        const response = await fetch('/api/registration');
+        const data = await response.json();
+        setIsOpen(data.isOpen);
+      } catch (error) {
+        console.error('Error checking registration status:', error);
+        // Default to open if there's an error
+        setIsOpen(true);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    checkRegistrationStatus();
+  }, []);
+
+  // Loading state
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex items-center justify-center transition-colors duration-500">
+        <div className="flex flex-col items-center gap-4">
+          <Loader2 size={48} className="text-red-500 animate-spin" />
+          <p className="text-slate-600 dark:text-slate-400">กำลังตรวจสอบสถานะการรับสมัคร...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Closed registration state
+  if (!isOpen) {
+    return <ClosedRegistration />;
+  }
+
+  // Open registration state - show the form
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 relative overflow-hidden font-prompt selection:bg-red-500 selection:text-white transition-colors duration-500">
       {/* Premium Smooth Background */}

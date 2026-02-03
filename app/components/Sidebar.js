@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import {
   LayoutDashboard, Database, Menu, GraduationCap, ChevronDown,
-  LogOut
+  LogOut, Settings
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -17,6 +17,7 @@ export default function Sidebar() {
   const menuItems = [
     { name: 'Dashboard', icon: LayoutDashboard, path: '/dashboard' },
     { name: 'เพิ่ม/ดูข้อมูล', icon: Database, path: '/dashboard/applicants' },
+    { name: 'ควบคุมการรับสมัคร', icon: Settings, path: '/dashboard/settings' },
   ];
 
   const handleLogout = async () => {
