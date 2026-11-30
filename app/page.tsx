@@ -105,7 +105,7 @@ export default function RegistrationPage() {
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500 border-2 border-green-200"></span>
             </span>
             <p className="text-sm text-white font-medium tracking-wide">
-              เปิดรับสมัครนักศึกษาใหม่ ประจำปีการศึกษา 2569
+              เปิดรับสมัครนักศึกษาใหม่ ประจำปีการศึกษา 2570
             </p>
           </div>
         </div>
