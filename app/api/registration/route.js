@@ -9,6 +9,7 @@ import { v4 as uuidv4 } from "uuid";
 // Security utilities
 import { checkRateLimit, getClientIP } from "@/lib/rateLimit";
 import { validateRegistration } from "@/lib/validation";
+import { ADMISSION_YEAR } from "@/lib/admissionYear";
 import { validateFile, sanitizeFilename, FILE_CONFIG } from "@/lib/fileValidation";
 
 const prisma = new PrismaClient();
@@ -307,7 +308,7 @@ export async function POST(request) {
     // Or generate a random one and check uniqueness.
 
     // Generate Application Number (Year + padded ID)
-    const year = new Date().getFullYear() + 543; // Thai year
+    const year = ADMISSION_YEAR; // ปีการศึกษาที่รับสมัคร (พ.ศ.)
 
     // Find the last applicant to determine the next running number
     const lastApplicant = await prisma.applicant.findFirst({

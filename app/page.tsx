@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import ApplicantForm from "./components/ApplicantForm";
+import { ADMISSION_YEAR } from "../lib/admissionYear";
 import ClosedRegistration from "./components/ClosedRegistration";
 import { useTheme } from "./context/ThemeContext";
 import { Sun, Moon, Loader2 } from "lucide-react";
@@ -105,7 +106,7 @@ export default function RegistrationPage() {
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500 border-2 border-green-200"></span>
             </span>
             <p className="text-sm text-white font-medium tracking-wide">
-              เปิดรับสมัครนักศึกษาใหม่ ประจำปีการศึกษา 2570
+              เปิดรับสมัครนักศึกษาใหม่ ประจำปีการศึกษา {ADMISSION_YEAR}
             </p>
           </div>
         </div>
