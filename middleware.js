@@ -25,8 +25,13 @@ export async function middleware(request) {
     };
 
     // Public routes that don't require authentication
-    const publicPaths = ['/', '/login', '/api/auth', '/api/setup', '/api/public', '/api/debug', '/api/registration'];
-    const isPublicPath = publicPaths.some(path => pathname.startsWith(path));
+    // '/' must match exactly: every path starts with '/', so startsWith would make everything public.
+    // Other entries match the path itself or anything beneath it (e.g. '/api/auth/session').
+    // Note: '/api/registration' is public for GET/POST (status + apply form); its PUT checks the session itself.
+    const publicPaths = ['/login', '/search', '/api/auth', '/api/registration', '/api/applicants/search'];
+    const isPublicPath =
+        pathname === '/' ||
+        publicPaths.some(path => pathname === path || pathname.startsWith(path + '/'));
 
     // Static files and assets don't need auth
     if (
